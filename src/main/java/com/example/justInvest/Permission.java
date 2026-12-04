@@ -1,0 +1,11 @@
+package com.example.justInvest;
+
+public enum Permission {
+    VIEW_ACCOUNT_BALANCE,
+    VIEW_INVEST_PORT,
+    MODIFY_INVEST_PORT,
+    VIEW_ADVISOR_CONTACT,
+    VIEW_PLANNER_CONTACT,
+    VIEW_MONEY_MARKET,
+    VIEW_PRIVATE_CONSUMER
+}
