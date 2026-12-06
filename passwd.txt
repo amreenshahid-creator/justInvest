@@ -1,1 +1,1 @@
-bob.kim:CLIENT:600000:<salt>:<hash>
+Bobby:CLIENT:600000:s2mn83tEkX+WT2XQ3v/z8A==:oz0oEB+/XpiIxCZPKiJGjQ==

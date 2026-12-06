@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>justInvest - Create Account</title>
+</head><body>
+
+<main class="page page--narrow">
+    <section class="card" aria-labelledby="register-heading">
+        <h1 id="register-heading">Create your account</h1>
+        <p th:if="${error}" th:text="${error}"></p>
+        <p th:if="${success}" th:text="${success}"></p>
+
+        <form th:action="@{/register}" th:object="${form}" method="post">
+            <div class="field" th:classappend="${#fields.hasErrors('username')} ? 'has-error'">
+                <label for="username">Username</label>
+                <input type="text" id="username" th:field="*{username}"
+                       autocomplete="username"
+                       minlength="3" maxlength="50" required autofocus>
+                <p class="field-hint">This is how you'll sign in.</p>
+                <p class="field-error"
+                   th:if="${#fields.hasErrors('username')}"
+                   th:errors="*{username}"></p>
+            </div>
+
+            <div class="field" th:classappend="${#fields.hasErrors('password')} ? 'has-error'">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password"
+                       autocomplete="new-password"
+                       minlength="8" maxlength="12"
+                       pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!@#$%*&amp;]).{8,12}"
+                       required aria-describedby="password-hint">
+
+                <p class="field-hint" id="password-hint">
+                    Password must contain:
+                </p>
+                <ul>
+                    <li>Between 8 and 12 characters</li>
+                    <li>At least one uppercase letter</li>
+                    <li>At least one lowercase letter</li>
+                    <li>At least one numerical digit</li>
+                    <li>At least one special character: !, @, #, $, %, *, &amp;</li>
+                </ul>
+
+                <p class="field-error"
+                   th:if="${#fields.hasErrors('password')}"
+                   th:errors="*{password}"></p>
+            </div>
+
+            <button class="btn btn--primary btn--block" type="submit">Create account</button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a th:href="@{/login}">Sign in</a></p>
+    </section>
+</main>
+</body>
+</html>
