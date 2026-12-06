@@ -4,7 +4,7 @@ A prototype financial services application. The system implements role based acc
 
 ## Setup Instructions
 1. Run `SampleUsers.java` to initialize sample users (Users are stored in passwd.txt)
-2. Run `JustInvestApplication.java`
+2. Run `JustInvestApplication.java` or `./mvnw spring-boot:run` through terminal
 3. Open http://localhost:8080/login
 
 ## Sample Users
