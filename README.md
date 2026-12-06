@@ -3,9 +3,9 @@
 A prototype financial services application. The system implements role based access control (RBAC), secure password storage using the PBKDF2 hashing algorithm, user enrolment and authentication.
 
 ## Setup Instructions
-* Run `SampleUsers.java` to initialize sample users (Users are stored in passwd.txt)
-* Run `JustInvestApplication.java`
-* Open http://localhost:8080/login
+1. Run `SampleUsers.java` to initialize sample users (Users are stored in passwd.txt)
+2. Run `JustInvestApplication.java`
+3. Open http://localhost:8080/login
 
 ## Sample Users
 Sample users were created in SampleUsers.java provided in the assignment details.
@@ -27,6 +27,6 @@ Each sample user has the password: `Sysc4810!`
 
 ## Running Tests
 There are multiple ways to run all the tests:
-1. Run `./mvnw test`
-2. View -> Tool Windows -> Maven -> test
-3. Run test classes directly through IntelliJ
+* Run `./mvnw test`
+* View -> Tool Windows -> Maven -> test
+* Run test classes directly through IntelliJ
