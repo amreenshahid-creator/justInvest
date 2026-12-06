@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>justInvest - Permissions</title>
+</head>
+<body>
+
+<h1>Welcome, <span th:text="${username}"></span>!</h1>
+<h2>Account Information</h2>
+<p>
+    <strong>Username:</strong>
+    <span th:text="${username}"></span>
+</p>
+
+<p>
+    <strong>Role:</strong>
+    <span th:text="${role}"></span>
+</p>
+
+<h2>Your Authorized Operations</h2>
+<p th:if="${accessError}" th:text="${accessError}"></p>
+<ul>
+    <li th:each="permission : ${permissions}"
+        th:text="${permission}">
+    </li>
+</ul>
+
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Sign out</button>
+</form>
+</body>
+</html>

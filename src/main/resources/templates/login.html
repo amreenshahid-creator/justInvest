@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>justInvest - Sign in</title>
+</head>
+<body>
+
+<main class="page page--narrow">
+    <section class="card" aria-labelledby="login-heading">
+        <h1 id="login-heading">Welcome back</h1>
+        <div class="alert alert--error"
+             role="alert"
+             th:if="${error}"
+             th:text="${error}">
+        </div>
+
+        <form th:action="@{/login}"
+              th:object="${loginForm}"
+              method="post">
+
+            <div class="field">
+                <label for="username">Username</label>
+                <input type="text"
+                       id="username"
+                       th:field="*{username}"
+                       autocomplete="username"
+                       required autofocus>
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+                <input type="password"
+                       id="password"
+                       name="password"
+                       autocomplete="current-password"
+                       required>
+            </div>
+
+            <button class="btn btn--primary btn--block"
+                    type="submit">
+                Sign in
+            </button>
+
+        </form>
+        <p class="auth-switch">
+            New to justInvest?
+            <a th:href="@{/register}">Create an account</a>
+        </p>
+    </section>
+</main>
+</body>
+</html>
