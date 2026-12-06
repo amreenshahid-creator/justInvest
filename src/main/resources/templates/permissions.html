@@ -3,31 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <title>justInvest - Permissions</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <link rel="stylesheet" th:href="@{/css/components.css}">
+    <link rel="stylesheet" th:href="@{/css/pages.css}">
 </head>
 <body>
 
-<h1>Welcome, <span th:text="${username}"></span>!</h1>
-<h2>Account Information</h2>
-<p>
-    <strong>Username:</strong>
-    <span th:text="${username}"></span>
-</p>
+<header class="brand">justInvest</header>
 
-<p>
-    <strong>Role:</strong>
-    <span th:text="${role}"></span>
-</p>
+<main class="page page--permissions">
+    <section class="card">
+        <h1>Welcome, <span th:text="${username}"></span>!</h1>
+        <div class="role-info">
+            <span>Account role</span>
+            <span class="role-badge" th:text="${role}"></span>
+        </div>
 
-<h2>Your Authorized Operations</h2>
-<p th:if="${accessError}" th:text="${accessError}"></p>
-<ul>
-    <li th:each="permission : ${permissions}"
-        th:text="${permission}">
-    </li>
-</ul>
+        <h2>Your Authorized Operations</h2>
+        <p class="alert alert--error"
+           th:if="${accessError}"
+           th:text="${accessError}">
+        </p>
 
-<form th:action="@{/logout}" method="post">
-    <button type="submit">Sign out</button>
-</form>
+        <ul class="permissions-list">
+            <li th:each="permission : ${permissions}"
+                th:text="${#strings.capitalize(
+                    #strings.toLowerCase(
+                        #strings.replace(permission.name(), '_', ' ')
+                    )
+                )}">
+            </li>
+        </ul>
+
+        <form th:action="@{/logout}" method="post">
+            <button class="btn btn--primary btn--block"
+                    type="submit">
+                Sign out
+            </button>
+        </form>
+
+    </section>
+</main>
+
 </body>
 </html>

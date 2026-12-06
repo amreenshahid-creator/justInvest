@@ -1,0 +1,84 @@
+/* Authentication pages */
+.auth-switch {
+    margin: 1.5rem 0 0;
+    text-align: center;
+}
+
+.brand {
+    margin: 2rem 0 0;
+    color: var(--pink-900);
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.auth-description {
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+}
+
+/* Permissions page */
+.permissions-list {
+    list-style: none;
+    padding: 0;
+}
+
+.permissions-list li {
+    margin-bottom: 0.6rem;
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-small);
+    background: var(--pink-050);
+    color: var(--pink-900);
+    overflow-wrap: anywhere;
+}
+
+.account-info {
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-small);
+}
+
+.page--permissions {
+    width: min(100% - 2rem, 42rem);
+}
+
+.role-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+}
+
+.role-badge {
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    background: var(--pink-050);
+    color: var(--pink-900);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.permissions-list {
+    margin: 1.25rem 0 2rem;
+}
+
+.permissions-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    font-weight: 500;
+}
+
+.permissions-list li::before {
+    content: "✓";
+    color: var(--pink-700);
+    font-weight: 700;
+}

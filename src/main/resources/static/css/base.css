@@ -1,0 +1,73 @@
+:root {
+    --pink-900: #702744;
+        --pink-700: #be487d;
+        --pink-600: #d46696;
+        --pink-050: #fce7f0;
+        --background: #f5dae1;
+        --surface: #ffffff;
+        --ink: #382830;
+        --muted: #826975;
+        --line: #ecd9e2;
+        --red-700: #b3261e;
+        --red-050: #fdeceb;
+        --radius: 16px;
+        --radius-small: 10px;
+        --shadow: 0 8px 30px rgba(112, 39, 68, 0.08);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0 0 1rem;
+    color: var(--pink-900);
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 2rem;
+}
+
+h2 {
+    font-size: 1.35rem;
+}
+
+p {
+    margin: 0 0 0.75rem;
+}
+
+a {
+    color: var(--pink-700);
+    text-underline-offset: 3px;
+}
+
+.page {
+    width: min(100% - 2rem, 70rem);
+    margin: 0 auto;
+    padding: 2rem 0 3rem;
+}
+
+.page--narrow {
+    width: min(100% - 2rem, 30rem);
+}
+
+:focus-visible {
+    outline: 3px solid var(--pink-600);
+    outline-offset: 2px;
+}
